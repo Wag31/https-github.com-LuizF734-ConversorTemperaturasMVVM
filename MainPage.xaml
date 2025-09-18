@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ConversorTemperaturasMVVM.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <!-- Título -->
+            <Label Text="Conversor de Temperatura"
+
+           FontSize="24"
+
+           FontAttributes="Bold"
+
+           HorizontalOptions="Center"/>
+
+            <!-- Entrada de valor com label Celsius -->
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+               
+                <Label Text="Celsius:" Grid.Column="0" VerticalOptions="Center" />
+                <Entry Placeholder="Ex: 25,5" Grid.Column="1"
+               Keyboard="Numeric"
+               Text="{Binding AmountText}"/>
+            </Grid>
+
+            <!-- Botões e resultado compactos -->
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                <!-- Botão Converter -->
+                <Button Text="Converter"
+
+                Command="{Binding ConvertCommand}"
+
+                WidthRequest="100"
+
+                BackgroundColor="#4CAF50"
+
+                TextColor="White"
+
+                CornerRadius="20"
+
+                Grid.Column="0"/>
+                <!-- Resultado -->
+                <Frame Padding="10" HasShadow="False" Grid.Column="1">
+                    <Label Text="{Binding ResultText}"
+
+                   FontSize="14"
+
+                   FontAttributes="Bold,Italic"
+
+                   HorizontalOptions="Center"/>
+                </Frame>
+
+                <!-- Botão Limpar -->
+                <Button Text="Limpar"
+
+                Command="{Binding ClearCommand}"
+
+                WidthRequest="80"
+
+                BackgroundColor="#F44336"
+
+                TextColor="White"
+
+                CornerRadius="20"
+
+                Grid.Column="2"/>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
